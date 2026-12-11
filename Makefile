@@ -1,26 +1,37 @@
-CC = riscv64-unknown-elf-gcc
-AS = riscv64-unknown-elf-as
-LD = riscv64-unknown-elf-ld
+AS      = riscv64-unknown-elf-as
+CC      = riscv64-unknown-elf-gcc
+LD      = riscv64-unknown-elf-ld
 OBJCOPY = riscv64-unknown-elf-objcopy
+QEMU    = qemu-system-riscv64
 
-CFLAGS = -mcmodel=medany -ffreestanding -nostdlib -g -Wall
+CFLAGS  = -mcmodel=medany -ffreestanding -nostdlib -g -Wall
 
-kernel: kernel.elf
-	$(OBJCOPY) -O binary kernel.elf kernel
+OBJS = start.o main.o uart.o proc.o
 
-kernel.elf: start.o main.o uart.o enter_umode.o
-	$(LD) -T link.ld -o kernel.elf start.o main.o uart.o enter_umode.o
+.PHONY: all run clean
+
+all: kernel
 
 start.o: start.S
-	$(AS) start.S -o start.o
+	$(AS) $< -o $@
 
-main.o: main.c
-	$(CC) $(CFLAGS) -c main.c -o main.o
+main.o: main.c uart.h proc.h riscv.h
+	$(CC) $(CFLAGS) -c $< -o $@
 
-uart.o: uart.c
-	$(CC) $(CFLAGS) -c uart.c -o uart.o
+uart.o: uart.c uart.h riscv.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+proc.o: proc.c proc.h riscv.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+kernel.elf: $(OBJS) linker.ld
+	$(LD) -T linker.ld -o $@ $(OBJS)
+
+kernel: kernel.elf
+	$(OBJCOPY) -O binary $< $@
+
+run: kernel.elf
+	$(QEMU) -machine virt -nographic -bios default -kernel kernel.elf
 
 clean:
-	rm -f *.o kernel kernel.elf
-enter_umode.o: enter_umode.S
-	$(AS) -o enter_umode.o enter_umode.S
+	rm -f *.o kernel.elf kernel

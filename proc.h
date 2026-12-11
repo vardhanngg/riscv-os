@@ -1,0 +1,31 @@
+#ifndef PROC_H
+#define PROC_H
+
+enum process_status{  
+    idle,
+    ready,
+    blocked
+};
+
+typedef struct trapframe{   //things to store for context switch
+    unsigned long gp;
+    unsigned long tp;
+    unsigned long ra;
+    unsigned long sp;//at time of trap
+    unsigned long t0,t1,t2,t3,t4,t5,t6;
+    unsigned long s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11;
+    unsigned long a0,a1,a2,a3,a4,a5,a6,a7;
+    unsigned long sepc;
+    unsigned long sstatus;
+}trapframe;
+struct process{    //process control bl.
+    int pid;
+    enum process_status status;
+    int hart;
+    unsigned long sp;
+    unsigned long pc;
+    trapframe tf;
+};
+void process_init(void);
+
+#endif
