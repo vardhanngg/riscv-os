@@ -4,6 +4,7 @@
 enum process_status{  //structure for the status of the process
     idle,
     ready,
+    running,
     blocked
 };
 
