@@ -1,4 +1,4 @@
-import serial
+import serial #to send the kernel to the orange pi board using uart
 import time
 import sys
 

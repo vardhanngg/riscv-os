@@ -2,24 +2,41 @@
 #define MAX_PROCESSES 8
 extern char _process_stacks_start[];
 static struct process process_table[MAX_PROCESSES];
-void process_init(void){
+void process_init(void){ //basic initialisation of all the processes 
     for(int i=0;i<MAX_PROCESSES;i=i+1){
         process_table[i].hart=-1;
         process_table[i].pc=0;
         process_table[i].pid=i;
         process_table[i].status=idle;
         process_table[i].sp=(unsigned long) _process_stacks_start+(i+1) * 4096UL;
-        /* Zero trapframe fields explicitly so GCC does not emit a memset call */
-        process_table[i].tf.gp = 0;
-        process_table[i].tf.tp = 0;
-        process_table[i].tf.ra = 0;
-        process_table[i].tf.sp = 0;
-        process_table[i].tf.sepc = 0;
-        process_table[i].tf.sstatus = 0;
+        /* Zero trapframe fields explicitly so GCC does not emit a memset call (DU)*/
         unsigned char *tf_bytes = (unsigned char *)&process_table[i].tf;
-for (unsigned long b = 0; b < sizeof(trapframe); b++) {
-    tf_bytes[b] = 0;
-}
+        for (unsigned long b = 0; b < sizeof(trapframe); b++) {
+            tf_bytes[b] = 0;
+        }
 
     }
+}//returns pid of created process
+int process_create(void(*task)(void)){ //passing the task(function) that we need to create
+    if (!task)   //if null pointer, return -1
+        return -1;
+    for(int i=0;i<MAX_PROCESSES;i=i+1){ //clearing the bytes in trapframe 
+        if(process_table[i].status==idle){
+            unsigned char* tf_byte=(unsigned char *)&process_table[i].tf;
+            for(unsigned long b=0;b<sizeof(process_table[i].tf);b=b+1){
+                tf_byte[b]=0;
+            }
+        process_table[i].pc=(unsigned long)task;
+        process_table[i].tf.sepc=(unsigned long)task;
+        process_table[i].tf.sstatus=(1UL<<5);//becaause spie is the 5th bit
+        //and so we are making it 1 so that on sret we get back to umode
+        process_table[i].tf.sstatus=process_table[i].tf.sstatus & ~(1UL<<8);//setting 8th bit 0,already 0 but for sake of understanding that the return address(spp) afer this is umode
+        process_table[i].tf.sp=process_table[i].sp;//load the stack pointer into trapframe's sp
+        process_table[i].hart=-1;//since the process is still not running so no hart is assigned
+        process_table[i].status=ready;
+        return process_table[i].pid;
+        }
+    }
+    return -1;
 }
+    
