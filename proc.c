@@ -17,9 +17,10 @@ void process_init(void){ //basic initialisation of all the processes
 
     }
 }//returns pid of created process
-int process_create(void(*task)(void)){ //passing the task(function) that we need to create
+trapframe* process_create(void(*task)(void)){ //passing the task(function) that we need to create
     if (!task)   //if null pointer, return -1
-        return -1;
+        //return -1;
+        return ((trapframe*)0);
     for(int i=0;i<MAX_PROCESSES;i=i+1){ //clearing the bytes in trapframe 
         if(process_table[i].status==idle){
             unsigned char* tf_byte=(unsigned char *)&process_table[i].tf;
@@ -29,14 +30,16 @@ int process_create(void(*task)(void)){ //passing the task(function) that we need
         process_table[i].pc=(unsigned long)task;
         process_table[i].tf.sepc=(unsigned long)task;
         process_table[i].tf.sstatus=(1UL<<5);//becaause spie is the 5th bit
-        //and so we are making it 1 so that on sret we get back to umode
+        //and so we are making it 1 so that we enable interrrupts
         process_table[i].tf.sstatus=process_table[i].tf.sstatus & ~(1UL<<8);//setting 8th bit 0,already 0 but for sake of understanding that the return address(spp) afer this is umode
         process_table[i].tf.sp=process_table[i].sp;//load the stack pointer into trapframe's sp
         process_table[i].hart=-1;//since the process is still not running so no hart is assigned
         process_table[i].status=ready;
-        return process_table[i].pid;
-        }
+        //return process_table[i].pid;
+        return &process_table[i].tf;
     }
-    return -1;
+    }
+    //return -1;
+    return (trapframe*)0;
 }
     

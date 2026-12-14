@@ -28,6 +28,6 @@ struct process{    //process control bl.
     trapframe tf;
 };
 void process_init(void);
-int process_create(void(*task)(void));
+trapframe * process_create(void(*task)(void));
 
 #endif

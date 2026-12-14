@@ -3,8 +3,10 @@
 .align 2 /*so that the addresses are powers of 2^2 ie 4*/
 
 trap_entry:
-    csrrw sp,sscratch,sp  /*swapping sp and sscratch values*/
+
+/*swapping sp and sscratch values*/
 /*in the sscratch we have the address of the curr. processes tf , so that will be used to save all the registers before handling the trap*/
+    csrrw sp,sscratch,sp
 
 /* Save all general-purpose registers into trapframe */
     sd gp,    0(sp)
@@ -63,12 +65,13 @@ trap_entry:
 .global trap_exit
 trap_exit:
     /*get back all the register values of the stalled process into the actual registers*/
-    csrw sscratch,a0  /*y?we r saving the the address of trapframe of the process thats going to run next after exiting into the umode.
+    csrw sscratch,a0  
+    /*y?we r saving the the address of trapframe of the process thats going to run next after exiting into the umode.
     this helps us use this a0 ,i.e. the address of the tf of the curr process during the trap_entry*/
     
 
     /* Restore sepc and sstatus CSRs */
-    ld t0, 248(a0)
+    ld t0, 248(a0)/*loading sp*/
     csrw sepc, t0
 
     ld t0, 256(a0)
@@ -112,5 +115,10 @@ trap_exit:
 
     /*return to umode*/
     sret
-
+.global setup_trap
+setup_trap:
+    la t0,trap_entry
+    csrw stvec,t0
+    ret
+    
 
