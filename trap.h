@@ -6,4 +6,4 @@ void setup_trap(void);
 trapframe* trap_handler(trapframe* tf);
 void trap_exit(struct trapframe*);
 
-#endif TRAP_H
+#endif
