@@ -14,6 +14,7 @@ void start_kernel(void){
     uart_puts("Hello, kernel World!\n");
     uart_puts("Core stack starts at ");
     uart_hex((unsigned long )_core_stacks_start);
+    uart_puts("\n");
     setup_trap();
     process_init();//initialise all the processes
     //setup_trap();
@@ -21,7 +22,8 @@ void start_kernel(void){
     trapframe* tf = process_create(user_process);
     if(!tf){
         uart_puts("process creation failed");
-        while(1);    }
+        while(1);    
+    }
     trap_exit(tf);
     while(1);
 }
