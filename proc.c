@@ -2,6 +2,7 @@
 #define MAX_PROCESSES 8
 extern char _process_stacks_start[];
 static struct process process_table[MAX_PROCESSES];
+struct process* current_process =0; 
 void process_init(void){ //basic initialisation of all the processes 
     for(int i=0;i<MAX_PROCESSES;i=i+1){
         process_table[i].hart=-1;
@@ -17,10 +18,11 @@ void process_init(void){ //basic initialisation of all the processes
 
     }
 }//returns pid of created process
-trapframe* process_create(void(*task)(void)){ //passing the task(function) that we need to create
+struct process* process_create(void(*task)(void)){ //passing the task(function) that we need to create
     if (!task)   //if null pointer, return -1
         //return -1;
-        return ((trapframe*)0);
+        //return ((trapframe*)0);
+        return (process*)0;
     for(int i=0;i<MAX_PROCESSES;i=i+1){ //clearing the bytes in trapframe 
         if(process_table[i].status==idle){
             unsigned char* tf_byte=(unsigned char *)&process_table[i].tf;
@@ -36,10 +38,12 @@ trapframe* process_create(void(*task)(void)){ //passing the task(function) that 
         process_table[i].hart=-1;//since the process is still not running so no hart is assigned
         process_table[i].status=ready;
         //return process_table[i].pid;
-        return &process_table[i].tf;
+        //return &process_table[i].tf;
+        return &process_table[i];
     }
     }
     //return -1;
-    return (trapframe*)0;
+    //return (trapframe*)0;
+    return (process*)0;
 }
     

@@ -19,15 +19,17 @@ typedef struct trapframe{   //things to store for context switch
     unsigned long sepc;
     unsigned long sstatus;
 }trapframe;
-struct process{    //process control bl.
+typedef struct process{    //process control bl.
     int pid;
     enum process_status status;
     int hart;
     unsigned long sp;
     unsigned long pc;
     trapframe tf;
-};
+}process;
 void process_init(void);
-trapframe * process_create(void(*task)(void));
+extern struct process *current_process; //to store the current process
+//trapframe * process_create(void(*task)(void));
+process * process_create(void(*task)(void));
 
 #endif

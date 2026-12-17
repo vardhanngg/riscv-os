@@ -19,11 +19,12 @@ void start_kernel(void){
     process_init();//initialise all the processes
     //setup_trap();
     //extern void trap_entry(void);//defined in the trap.s
-    trapframe* tf = process_create(user_process);
-    if(!tf){
+    struct process* created_process = process_create(user_process);
+    if(!created_process){
         uart_puts("process creation failed");
         while(1);    
     }
-    trap_exit(tf);
+    trap_exit(&(created_process->tf));
+    
     while(1);
 }

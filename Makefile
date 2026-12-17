@@ -5,13 +5,17 @@ OBJCOPY = riscv64-unknown-elf-objcopy
 QEMU    = qemu-system-riscv64
 
 CFLAGS  = -mcmodel=medany -ffreestanding -nostdlib -g -Wall
+DEPFLAGS = -MMD -MP
 
-OBJS = start.o helper.o trap.o main.o uart.o proc.o trap_c.o user_proc.o
+OBJS = start.o helper.o helper_c.o trap.o main.o uart.o proc.o trap_c.o user_proc.o
+
+DEPS = $(OBJS:.o=.d)
 
 .PHONY: all run clean
 
 all: kernel
 
+# Assembly files
 start.o: start.S
 	$(AS) $< -o $@
 
@@ -21,29 +25,39 @@ helper.o: helper.S
 trap.o: trap.S
 	$(AS) $< -o $@
 
-main.o: main.c uart.h proc.h trap.h user_proc.h riscv.h
-	$(CC) $(CFLAGS) -c $< -o $@
+# C files
+helper_c.o: helper.c
+	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
-uart.o: uart.c uart.h riscv.h
-	$(CC) $(CFLAGS) -c $< -o $@
+main.o: main.c
+	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
-proc.o: proc.c proc.h trap.h riscv.h
-	$(CC) $(CFLAGS) -c $< -o $@
+uart.o: uart.c
+	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
-trap_c.o: trap.c trap.h uart.h riscv.h
-	$(CC) $(CFLAGS) -c $< -o $@
+proc.o: proc.c
+	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
-user_proc.o: user_proc.c user_proc.h
-	$(CC) $(CFLAGS) -c $< -o $@
+trap_c.o: trap.c
+	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
+user_proc.o: user_proc.c
+	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
+
+# Link
 kernel.elf: $(OBJS) linker.ld
 	$(LD) -T linker.ld -o $@ $(OBJS)
 
+# Generate binary
 kernel: kernel.elf
 	$(OBJCOPY) -O binary $< $@
 
+# Run in QEMU
 run: kernel.elf
 	$(QEMU) -machine virt -nographic -bios default -kernel kernel.elf
 
+# Clean
 clean:
-	rm -f *.o kernel.elf kernel
+	rm -f *.o *.d kernel.elf kernel
+
+-include $(DEPS)

@@ -7,12 +7,21 @@ void printhex(unsigned long s){
     uart_hex(s);
 }
 int get_pid(void){
-    register unsigned long a0,a7;
-    a7=get_pid;// defined as 0 in enum iin helper.h
+    register unsigned long a0 asm("a0"),a7 asm("a7");
+    a7=get_procid;// defined as 1 in enum in helper.h
     __asm__ volatile ("ecall"
                         :"=r"(a0)
                         :"r"(a7)
                         :"memory");
     return a0;
     
+}
+void print_hex(unsigned long p){
+    register unsigned long a0 asm("a0"),a7 asm("a7");
+    a7=print_hexa;
+    a0=p;
+    __asm__ volatile ("ecall"
+                        :"=r"(a0)
+                        :"r"(a7)
+                        :"memory");
 }
