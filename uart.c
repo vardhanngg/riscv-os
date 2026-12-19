@@ -11,7 +11,7 @@
 #define UART_THR ((volatile unsigned int *)(UART_BASE + 0x00))
 #define UART_LSR ((volatile unsigned int *)(UART_BASE + 0x14))
 */
-#define LSR_DR 1  //to check read starus 
+#define LSR_DR 1  //to check read starus //data ready
 #define LSR_TDRQ (1<<5)//transmitter data register queue,to check transmit status
 
 char uart_getc(void){

@@ -1,5 +1,7 @@
 #ifndef PROC_H
 #define PROC_H
+#define MAX_PROCESSES 8
+//static struct process process_table[MAX_PROCESSES];
 
 enum process_status{  //structure for the status of the process
     idle,
@@ -31,5 +33,6 @@ void process_init(void);
 extern struct process *current_process; //to store the current process
 //trapframe * process_create(void(*task)(void));
 process * process_create(void(*task)(void));
+extern struct process process_table[MAX_PROCESSES];
 
 #endif

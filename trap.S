@@ -53,7 +53,7 @@ trap_entry:
     sd t0,256(sp)
 
 /*save sp (curr process's tf) into a0 to call trap handler*/
-    mv a0,sp
+    mv a0,sp 
     
     /*now to switch the stack back to core 0s stack for now */
     la t0,_core_stacks_start

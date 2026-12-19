@@ -1,7 +1,8 @@
 #include "proc.h"
-#define MAX_PROCESSES 8
+//#define MAX_PROCESSES 8
+
 extern char _process_stacks_start[];
-static struct process process_table[MAX_PROCESSES];
+struct process process_table[MAX_PROCESSES];
 struct process* current_process =0; 
 void process_init(void){ //basic initialisation of all the processes 
     for(int i=0;i<MAX_PROCESSES;i=i+1){
@@ -18,6 +19,7 @@ void process_init(void){ //basic initialisation of all the processes
 
     }
     process_table[0].status=blocked;
+    //process_table[7].status=ready;
 }
 //returns pointer of created processes table
 struct process* process_create(void(*task)(void)){ //passing the task(function) that we need to create

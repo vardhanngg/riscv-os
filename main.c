@@ -25,7 +25,9 @@ void start_kernel(void){
         uart_puts("process creation failed");
         while(1);    
     }
-    trap_exit(&(created_process->tf));
+    process_create(user_process);
+    process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);
+    trap_exit(&(created_process->tf));//did this first time because i dont know how to get to umode for the first time the kernel starts
     
     while(1);
 }
