@@ -12,7 +12,7 @@ Build a minimal bare-metal RISC-V kernel and evaluate **FCFS**, **Round Robin**,
 * Boots in QEMU and on Orange Pi RV2 hardware
 * Working UART serial output and hex debug helpers
 * Process table and per-process stack setup
-* Basic FCFS sheduling
+* Basic FCFS sheduling done
 ## Next Steps
 
 1. Complete `process_create` and launch multiple tasks
