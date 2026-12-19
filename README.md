@@ -6,16 +6,6 @@ A bare-metal 64-bit RISC-V (`rv64`) operating system built from scratch to run o
 
 Build a minimal bare-metal RISC-V kernel and evaluate **FCFS**, **Round Robin**, and **Fixed Priority** scheduling using turnaround time, waiting time, response time, throughput, and context-switch overhead.
 
-## Current Files
-
-* `start.S` — Boot entry, stack initialization, and jump to S-mode C kernel
-* `enter_umode.S` — S-mode to U-mode transition (`sret`)
-* `main.c` — Kernel entry and initial test execution
-* `proc.h` / `proc.c` — Process table (`8` slots, 4 KB stacks), `trapframe` definition, and `process_create`
-* `uart.c` — Serial console I/O and hex debug output
-* `link.ld` — Linker memory layout and stack symbols
-* `Makefile` — Build and QEMU run targets
-* `send_xmodem.py` — Serial XMODEM upload script for Orange Pi RV2
 
 ## Current Progress
 

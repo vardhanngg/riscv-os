@@ -20,6 +20,7 @@ void start_kernel(void){
     //setup_trap();
     //extern void trap_entry(void);//defined in the trap.s
     struct process* created_process = process_create(user_process);
+    current_process=created_process;
     if(!created_process){
         uart_puts("process creation failed");
         while(1);    

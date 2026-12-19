@@ -21,7 +21,7 @@ void print_hex(unsigned long p){
     a7=print_hexa;
     a0=p;
     __asm__ volatile ("ecall"
-                        :"=r"(a0)
+                        :"+r"(a0)
                         :"r"(a7)
                         :"memory");
 }

@@ -17,7 +17,9 @@ void process_init(void){ //basic initialisation of all the processes
         }
 
     }
-}//returns pid of created process
+    process_table[0].status=blocked;
+}
+//returns pointer of created processes table
 struct process* process_create(void(*task)(void)){ //passing the task(function) that we need to create
     if (!task)   //if null pointer, return -1
         //return -1;

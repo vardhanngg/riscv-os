@@ -1,5 +1,5 @@
 .section ".text.boot"  
-.global _start
+/*.global _start* as its already declared in linker/
 _start:
     la t0,_bss_start
     la t1,_bss_end

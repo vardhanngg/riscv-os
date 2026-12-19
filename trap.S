@@ -64,14 +64,14 @@ trap_entry:
 
 .global trap_exit
 trap_exit:
-    /*get back all the register values of the stalled process into the actual registers*/
+    /*get back all the register values of the paused process into the actual registers*/
     csrw sscratch,a0  
     /*y?we r saving the the address of trapframe of the process thats going to run next after exiting into the umode.
     this helps us use this a0 ,i.e. the address of the tf of the curr process during the trap_entry*/
     
 
     /* Restore sepc and sstatus CSRs */
-    ld t0, 248(a0)/*loading sp*/
+    ld t0, 248(a0)/*loading sepc*/
     csrw sepc, t0
 
     ld t0, 256(a0)

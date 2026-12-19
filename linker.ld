@@ -9,10 +9,11 @@ SECTIONS{
         *(.text)
     }
     .rodata :{
-        *(.rodata)
+        *(.rodata*)
     }
     .data :{
         *(.data*)
+        *(.sdata*)
     }
     .bss :{
         _bss_start = . ;
