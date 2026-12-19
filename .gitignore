@@ -2,3 +2,4 @@
 kernel
 kernel.elf
 send_xmodem.py
+*.d
