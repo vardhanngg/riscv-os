@@ -116,6 +116,7 @@ trap_exit:
     /*return to umode*/
     sret
 .global setup_trap
+
 setup_trap: /*make stvec point to the trapentry*/
     la t0,trap_entry
     csrw stvec,t0

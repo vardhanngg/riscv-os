@@ -7,7 +7,7 @@ QEMU    = qemu-system-riscv64
 CFLAGS  = -mcmodel=medany -ffreestanding -nostdlib -g -Wall
 DEPFLAGS = -MMD -MP
 
-OBJS = start.o helper.o helper_c.o trap.o main.o uart.o proc.o trap_c.o user_proc.o
+OBJS = start.o helper.o helper_c.o trap.o main.o uart.o proc.o trap_c.o user_proc.o proc_wrapper.o
 
 DEPS = $(OBJS:.o=.d)
 
@@ -23,6 +23,9 @@ helper.o: helper.S
 	$(AS) $< -o $@
 
 trap.o: trap.S
+	$(AS) $< -o $@
+
+proc_wrapper.o: proc_wrapper.S
 	$(AS) $< -o $@
 
 # C files

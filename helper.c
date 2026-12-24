@@ -2,12 +2,12 @@
 #include "uart.h"
 #include "proc.h"
 //#include "proc.h"
-void prints(const char* s){
+/*void prints(const char* s){
     uart_puts(s);
 }
 void printhex(unsigned long s){
     uart_hex(s);
-}
+}*/
 int get_pid(void){
     register unsigned long a0 asm("a0"),a7 asm("a7");
     a7=get_procid;// defined as 1 in enum in helper.h
@@ -30,6 +30,7 @@ void print_hex(unsigned long p){
 process* find_next_process(void){
     for(int i=0;i<MAX_PROCESSES;i=i+1){
         if(process_table[i].status==ready){
+            process_table[i].status=running;
             return &process_table[i];
         }
     }

@@ -7,6 +7,6 @@ void user_process(void){
     int pid=get_pid();
     //__asm__ volatile ("ecall");
     print_hex(pid);
-    process_complete();
-    while(1);
+    //process_complete();
+    //while(1);
 }

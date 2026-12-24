@@ -33,6 +33,7 @@ trapframe* trap_handler(trapframe* tf){
             current_process=next_p;
             //current_process->status=ready;
             return &current_process->tf;
+            //return &current_process;
         }   
         tf->sepc=tf->sepc+4;
         return tf;

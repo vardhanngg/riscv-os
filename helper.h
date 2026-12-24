@@ -2,7 +2,7 @@
 #define HELPER
 #include "proc.h"
 unsigned long read_scause(void);//defined in helper.s
-void printf(unsigned long arg);
+//void printf(unsigned long arg);
 int get_pid(void);
 void print_hex(unsigned long);
 void process_complete(void);
