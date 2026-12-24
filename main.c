@@ -27,6 +27,7 @@ void start_kernel(void){
     }
     process_create(user_process);
     process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);
+    created_process->status=running;//because the first process is directly being called here so i am manually setting to running
     trap_exit(&(created_process->tf));//did this first time because i dont know how to get to umode for the first time the kernel starts
     
     while(1);

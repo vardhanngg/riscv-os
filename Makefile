@@ -57,7 +57,7 @@ kernel: kernel.elf
 
 # Run in QEMU
 run: kernel.elf
-	$(QEMU) -machine virt -nographic -bios default -kernel kernel.elf
+	$(QEMU) -machine virt -nographic -bios default -kernel kernel.elf -smp 2
 
 # Clean
 clean:
