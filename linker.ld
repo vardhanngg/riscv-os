@@ -25,7 +25,7 @@ SECTIONS{
     /*for each core 4kb*/
     . = ALIGN(16);
     _core_stacks_start = .;
-    . = . +(4* 0x1000);
+    . = . +(8* 0x1000);
     _core_stacks_end = .;
 
 /*for each process 4kb*/

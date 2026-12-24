@@ -1,9 +1,14 @@
 .section ".text.boot"  
-/*.global _start* as its already declared in linker/
+/*.global _start* as its already declared in linker*/
 _start:
     la t0,_bss_start
     la t1,_bss_end
     ble t1,t0,bss_cleared
+    j clear_bss
+.global hart1_entry
+hart1_entry:
+    mv sp,a1
+    tail hart1_main
 clear_bss:
     sb zero,0(t0)
     addi t0,t0,1
