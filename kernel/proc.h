@@ -20,11 +20,12 @@ typedef struct trapframe{   //things to store for context switch
     unsigned long a0,a1,a2,a3,a4,a5,a6,a7;
     unsigned long sepc;
     unsigned long sstatus;
+    unsigned long hartid;
 }trapframe;
 typedef struct process{    //process control bl.
     int pid;
     enum process_status status;
-    int hart;
+    //int hart; because its now set in trapframe
     unsigned long sp;
     unsigned long pc;
     trapframe tf;

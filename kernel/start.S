@@ -5,10 +5,10 @@ _start:
     la t1,_bss_end
     ble t1,t0,bss_cleared
     j clear_bss
-.global hart1_entry
-hart1_entry:
+.global hart_entry
+hart_entry:
     mv sp,a1
-    tail hart1_main
+    tail hart_main
 clear_bss:
     sb zero,0(t0)
     addi t0,t0,1

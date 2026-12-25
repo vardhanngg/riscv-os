@@ -32,6 +32,11 @@ void uart_puts(const char* s){  //send a string to uart
         uart_putc(s[i]);
     }
 }
+void uart_puts_hex(const char *s, unsigned long value){
+    uart_puts(s);
+    uart_hex(value);
+    uart_puts("\n");
+}
 void uart_hex(unsigned long h) {    //this is to print from
     uart_puts("0x");
     unsigned long n;

@@ -51,14 +51,18 @@ trap_entry:
 /*save sstatus*/
     csrr t0,sstatus
     sd t0,256(sp)
-
+/*load the hartid which is in offset 264 into the tp, also tp is anyways saved to memory at offset 8 so no issues*/
+    ld tp,264(sp)
 /*save sp (curr process's tf) into a0 to call trap handler*/
     mv a0,sp 
-    
     /*now to switch the stack back to core 0s stack for now */
+    /*each cores top is at (core_st_addr )+ (coreid +1)x 4096*/
     la t0,_core_stacks_start
-    li t1,4096
-    add sp,t0,t1
+    addi t1,tp,1
+ 
+    li t2,4096
+    mul t2,t2,t1
+    add sp,t0,t2
     
     call trap_handler
 

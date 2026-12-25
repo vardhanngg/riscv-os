@@ -1,6 +1,6 @@
 #include "helper.h"
-#include "uart.h"
-#include "proc.h"
+//#include "kernel/uart.h"
+//#include "kernel/proc.h"
 //#include "proc.h"
 /*void prints(const char* s){
     uart_puts(s);
