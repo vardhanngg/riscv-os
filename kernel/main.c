@@ -23,7 +23,8 @@ static unsigned long sbi_hart_start_call(unsigned long hartid,unsigned long star
                         );
     return a0; 
 }
-void hart1_main(){
+void hart_main(){
+    setup_trap();
     uart_puts("\nhart1 started\n");
     while(1);
 }
@@ -37,6 +38,7 @@ void start_kernel(void){
     uart_puts("Core stack starts at ");
     uart_hex((unsigned long )_core_stacks_start);
     uart_puts("\n");
+
     setup_trap();
     process_init();//initialise all the processes
     //setup_trap();
