@@ -3,7 +3,7 @@
 #include "proc.h"
 #include "helper.h"
 trapframe* trap_handler(trapframe* tf){
-    uart_puts("in trap handler\n");
+    uart_puts_hex("in trap handler on hart ",tf->hartid);
     unsigned long scause=read_scause();
     uart_puts("scause is ");
     uart_hex(scause);
