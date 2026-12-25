@@ -5,6 +5,17 @@
 extern char _process_stacks_start[];
 struct process process_table[MAX_PROCESSES];
 struct process *current_process = 0;
+
+process* find_next_process(void){
+    for(int i=0;i<MAX_PROCESSES;i=i+1){
+        if(process_table[i].status==ready){
+            process_table[i].status=running;
+            return &process_table[i];
+        }
+    }
+    return (process*)(0);
+}
+
 void process_init(void)
 { // basic initialisation of all the processes
     for (int i = 0; i < MAX_PROCESSES; i = i + 1)

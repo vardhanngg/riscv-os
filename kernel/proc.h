@@ -33,6 +33,7 @@ void process_init(void);
 extern struct process *current_process; //to store the current process
 //trapframe * process_create(void(*task)(void));
 process * process_create(void(*task)(void));
+process* find_next_process(void);
 extern struct process process_table[MAX_PROCESSES];
 
 #endif

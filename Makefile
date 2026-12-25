@@ -4,63 +4,73 @@ LD      = riscv64-unknown-elf-ld
 OBJCOPY = riscv64-unknown-elf-objcopy
 QEMU    = qemu-system-riscv64
 
-CFLAGS  = -mcmodel=medany -ffreestanding -nostdlib -g -Wall
+BUILD   = build
+ELF     = $(BUILD)/kernel.elf
+BIN     = $(BUILD)/kernel.bin
+
+# -I lets #include "x.h" find headers in kernel/ and user/
+CFLAGS  = -mcmodel=medany -ffreestanding -nostdlib -g -Wall -I kernel -I user
 DEPFLAGS = -MMD -MP
 
-OBJS = start.o helper.o helper_c.o trap.o main.o uart.o proc.o trap_c.o user_proc.o proc_wrapper.o
+OBJS = $(BUILD)/start.o $(BUILD)/helper.o $(BUILD)/helper_c.o \
+       $(BUILD)/trap.o $(BUILD)/main.o $(BUILD)/uart.o $(BUILD)/proc.o \
+       $(BUILD)/trap_c.o $(BUILD)/user_proc.o $(BUILD)/proc_wrapper.o
 
 DEPS = $(OBJS:.o=.d)
 
 .PHONY: all run clean
 
-all: kernel
+all: $(BIN)
+
+$(BUILD):
+	mkdir -p $@
 
 # Assembly files
-start.o: start.S
+$(BUILD)/start.o: kernel/start.S | $(BUILD)
 	$(AS) $< -o $@
 
-helper.o: helper.S
+$(BUILD)/trap.o: kernel/trap.S | $(BUILD)
 	$(AS) $< -o $@
 
-trap.o: trap.S
+$(BUILD)/helper.o: user/helper.S | $(BUILD)
 	$(AS) $< -o $@
 
-proc_wrapper.o: proc_wrapper.S
+$(BUILD)/proc_wrapper.o: user/proc_wrapper.S | $(BUILD)
 	$(AS) $< -o $@
 
 # C files
-helper_c.o: helper.c
+$(BUILD)/helper_c.o: user/helper.c | $(BUILD)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
-main.o: main.c
+$(BUILD)/main.o: kernel/main.c | $(BUILD)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
-uart.o: uart.c
+$(BUILD)/uart.o: kernel/uart.c | $(BUILD)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
-proc.o: proc.c
+$(BUILD)/proc.o: kernel/proc.c | $(BUILD)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
-trap_c.o: trap.c
+$(BUILD)/trap_c.o: kernel/trap.c | $(BUILD)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
-user_proc.o: user_proc.c
+$(BUILD)/user_proc.o: user/user_proc.c | $(BUILD)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 # Link
-kernel.elf: $(OBJS) linker.ld
-	$(LD) -T linker.ld -o $@ $(OBJS)
+$(ELF): $(OBJS) kernel/linker.ld
+	$(LD) -T kernel/linker.ld -o $@ $(OBJS)
 
 # Generate binary
-kernel: kernel.elf
+$(BIN): $(ELF)
 	$(OBJCOPY) -O binary $< $@
 
 # Run in QEMU
-run: kernel.elf
-	$(QEMU) -machine virt -nographic -bios default -kernel kernel.elf -smp 2
+run: $(ELF)
+	$(QEMU) -machine virt -nographic -bios default -kernel $(ELF) -smp 2
 
 # Clean
 clean:
-	rm -f *.o *.d kernel.elf kernel
+	rm -rf $(BUILD) *.o *.d kernel.elf
 
 -include $(DEPS)

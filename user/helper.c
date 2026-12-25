@@ -27,15 +27,6 @@ void print_hex(unsigned long p){
                         :"r"(a7)
                         :"memory");
 }
-process* find_next_process(void){
-    for(int i=0;i<MAX_PROCESSES;i=i+1){
-        if(process_table[i].status==ready){
-            process_table[i].status=running;
-            return &process_table[i];
-        }
-    }
-    return (process*)(0);
-}
 void process_complete(void){
     register unsigned long a7 asm("a7");
     a7=process_completed;
