@@ -30,6 +30,8 @@ trapframe* trap_handler(trapframe* tf){
                 uart_puts("didnt find next process so in traps while....");
                 while(1);
             }
+            
+            next_p->tf.hartid=tf->hartid;
             current_process=next_p;
             //current_process->status=ready;
             return &current_process->tf;
