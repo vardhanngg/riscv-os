@@ -9,7 +9,7 @@ _start:
 hart_entry:
     mv sp,a1
     tail hart_main
-clear_bss:
+clear_bss:               /*still needs optimisation*/
     sb zero,0(t0)
     addi t0,t0,1
     blt t0,t1,clear_bss 

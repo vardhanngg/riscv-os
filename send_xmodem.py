@@ -30,11 +30,11 @@ def crc16(data):
     return crc
 
 
-with open("kernel", "rb") as f:
+with open("build/kernel.bin", "rb") as f:
     kernel = f.read()
 
 ser = serial.Serial(PORT, BAUD, timeout=10)
-
+ser.write(b"loadx 0x11000000\r\n")
 print(f"Kernel size: {len(kernel)} bytes")
 print("Waiting for U-Boot...")
 

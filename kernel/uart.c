@@ -1,4 +1,5 @@
 #include "uart.h"
+
 #define UART_BASE 0x10000000UL  //this is the base address for the virtual machine:virt
 #define UART_RBR ((volatile unsigned char *)(UART_BASE+0x0)) //receive buffer register for receiving a char from the uart
 #define UART_THR ((volatile unsigned char*)(UART_BASE+0x0))//sned a char to the uart
