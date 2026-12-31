@@ -1,5 +1,6 @@
 #include "uart.h"
-
+#include "spinlock.h"
+spinlock uart_lock;
 #define UART_BASE 0x10000000UL  //this is the base address for the virtual machine:virt
 #define UART_RBR ((volatile unsigned char *)(UART_BASE+0x0)) //receive buffer register for receiving a char from the uart
 #define UART_THR ((volatile unsigned char*)(UART_BASE+0x0))//sned a char to the uart
@@ -23,10 +24,13 @@ char uart_getc(void){
     return c;
 }
 void uart_putc(char c){ //send a character to the uart
+    acquire(&uart_lock);
     if(c=='\n')
-        uart_putc('\r');
+        while(!((*UART_LSR)&LSR_TDRQ));
+            *UART_THR='\r';
     while(!((*UART_LSR)&LSR_TDRQ));
     *UART_THR=c;
+    release(&uart_lock);
 }
 void uart_puts(const char* s){  //send a string to uart
     for(int i=0;s[i]!='\0';i=i+1){
