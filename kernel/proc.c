@@ -8,7 +8,8 @@ struct process *current_process = 0;
 
 process* find_next_process(void){
     for(int i=0;i<MAX_PROCESSES;i=i+1){
-        if(process_table[i].status==ready){
+        
+        if(__atomic_load_n (&process_table[i].status,__ATOMIC_ACQUIRE)==ready){
             process_table[i].status=running;
             return &process_table[i];
         }
@@ -59,7 +60,8 @@ struct process *process_create(void (*task)(void))
             // and so we are making it 1 so that we enable interrrupts
             process_table[i].tf.sstatus = process_table[i].tf.sstatus & ~(1UL << 8); // setting 8th bit 0,already 0 but for sake of understanding that the return address(spp) afer this is umode
             process_table[i].tf.sp = process_table[i].sp;                            // load the stack pointer into trapframe's sp
-            //process_table[i].hart = -1;                                              // since the process is still not running so no hart is assigned
+            //process_table[i].hart = -1;    
+            __asm__ volatile ("fence w,w":::"memory");//add fence                                          // since the process is still not running so no hart is assigned
             process_table[i].status = ready;
             // return process_table[i].pid;
             // return &process_table[i].tf;

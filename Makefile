@@ -14,7 +14,8 @@ DEPFLAGS = -MMD -MP
 
 OBJS = $(BUILD)/start.o $(BUILD)/helper.o $(BUILD)/helper_c.o \
        $(BUILD)/trap.o $(BUILD)/main.o $(BUILD)/uart.o $(BUILD)/proc.o \
-       $(BUILD)/trap_c.o $(BUILD)/user_proc.o $(BUILD)/proc_wrapper.o
+       $(BUILD)/trap_c.o $(BUILD)/user_proc.o $(BUILD)/proc_wrapper.o \
+	   $(BUILD)/spinlock.o
 
 DEPS = $(OBJS:.o=.d)
 
@@ -55,6 +56,9 @@ $(BUILD)/trap_c.o: kernel/trap.c | $(BUILD)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 $(BUILD)/user_proc.o: user/user_proc.c | $(BUILD)
+	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
+
+$(BUILD)/spinlock.o: kernel/spinlock.c | $(BUILD)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 # Link

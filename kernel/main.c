@@ -31,7 +31,7 @@ void hart_main(unsigned long hartid){
     //get_hartid(); 
     current_process->tf.hartid=hartid;
     trap_exit(&(current_process->tf));
-    while(1){uart_puts("in hart main while\n");};
+    //while(1){uart_puts("in hart main while\n");};
 }
 void start_kernel(unsigned long hartid){
     //wake the hart 1
@@ -43,21 +43,21 @@ void start_kernel(unsigned long hartid){
 
     setup_trap();
     process_init();//initialise all the processes
+    
+    struct process* created_process = process_create(user_process);
+    
+    if(!created_process){
+        uart_puts("\nprocess creation failed\n");
+        while(1);    
+    }
+    current_process=created_process;
+    process_create(user_process);
+    process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);
     unsigned long err=sbi_hart_start_call(1,(unsigned long)hart_entry,(unsigned long)_core_stacks_start+(2*4096));//2*4096 because tthats the top most address of the hart 1 as it grows downwards
     if(err!=0){
         uart_puts("\nhart 1 failed to start\n");
         uart_hex(err);
     }
-    //setup_trap();
-    //extern void trap_entry(void);//defined in the trap.s
-    struct process* created_process = process_create(user_process);
-    current_process=created_process;
-    if(!created_process){
-        uart_puts("\nprocess creation failed\n");
-        while(1);    
-    }
-    process_create(user_process);
-    process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);process_create(user_process);
     //created_process->status=running;//because the first process is directly being called here so i am manually setting to running
     //trap_exit(&(created_process->tf));//did this first time because i dont know how to get to umode for the first time the kernel starts
     
